@@ -4,7 +4,7 @@ Tarjoaa käyttöliittymän, jolla voi hakea lakitekstejä Finlexistä. Se hyödy
 
 ## Haettava tieto
 
-Sovellus listaa lait tietyltä vuodelta ja listasta voi valita lain.
+Sovellus listaa lait tietyltä vuodelta ja listasta voi valita lain. Yksittäisen lain voi hakea numero/vuosi -yhdistelmällä. Lisäksi toimii vapaa haku avainsanalla.
 
 ## Käyttö
 
