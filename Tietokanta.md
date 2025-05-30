@@ -13,3 +13,11 @@ Aja backend-kansiossa `npm run db:reset`
 | content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
 #### Rajoitteet
 CONSTRAINT unique_document UNIQUE (number, year, language)
+
+### Images
+| nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
+|-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
+| uuid              | UUID    |            | PRIMARY KEY                                |            | unique identifier
+| name              | TEXT    |            | NOT NULL UNIQUE                            |            | kuvan nimi
+| mime_type         | TEXT    |            | NOT NULL                                   |            | mediatyyppi
+| content           | BYTEA   |            | NOT NULL                                   |            | kuvan sisältö
