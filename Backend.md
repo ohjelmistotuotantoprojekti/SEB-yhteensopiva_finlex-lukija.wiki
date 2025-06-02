@@ -64,39 +64,78 @@ Backend tarjoaa REST-API rajapinnan.
   - language: kieli ('fin' tai 'swe')
 - Vastaus:
 ```json
-{
-  "1 luku - Yleiset säännökset": {
-    "id": "chp_1__heading",
-    "content": [
-      {
-        "1 § - Lain tavoite": {
-          "id": "chp_1__sec_1__heading",
-          "content": []
-        }
-      },
-      {
-        "2 § - Lain soveltamisala": {
-          "id": "chp_1__sec_2__heading",
-          "content": []
-        }
-      },
-    ]
-  },
-  "2 luku - Toiset säännökset": {
-    "id": "chp_2__heading",
-    "content": [
-      {
-        "1 § - Lain toinen tavoite": {
-          "id": "chp_2__sec_1__heading",
-          "content": []
-        }
-      },
-      {
-        "2 § - Lain toinen soveltamisala": {
-          "id": "chp_2__sec_2__heading",
-          "content": []
-        }
-      },
-    ]
-  }
+[
+    {
+        "name": "1 luku - Yleiset säännökset",
+        "id": "chp_1__heading",
+        "content": [
+            {
+                "name": "1 § - Lain tavoite",
+                "id": "chp_1__sec_1__heading",
+                "content": []
+            },
+            {
+                "name": "2 § - Lain soveltamisala",
+                "id": "chp_1__sec_2__heading",
+                "content": []
+            },
+            {
+                "name": "3 § - Määritelmät",
+                "id": "chp_1__sec_3__heading",
+                "content": []
+            },
+            {
+                "name": "4 § - Kansainväliset sopimukset",
+                "id": "chp_1__sec_4__heading",
+                "content": []
+            },
+            {
+                "name": "5 § - Euroopan unionin direktiivit",
+                "id": "chp_1__sec_5__heading",
+                "content": []
+            },
+            {
+                "name": "6 § - Saamelaiskulttuurin suoja",
+                "id": "chp_1__sec_6__heading",
+                "content": []
+            },
+            {
+                "name": "7 § - Varovaisuusperiaate",
+                "id": "chp_1__sec_7__heading",
+                "content": []
+            },
+            {
+                "name": "8 § - Ympäristötietoisuuden edistäminen",
+                "id": "chp_1__sec_8__heading",
+                "content": []
+            }
+        ]
+    },
+    {
+        "name": "2 luku - Luonnonsuojelun viranomaiset ja muut toimijat",
+        "id": "chp_2__heading",
+        "content": [
+            {
+                "name": "9 § - Luonnonsuojelun valtion viranomaiset",
+                "id": "chp_2__sec_9__heading",
+                "content": []
+            },
+            {
+                "name": "10 § - Luonnonsuojelun asiantuntijaviranomaiset",
+                "id": "chp_2__sec_10__heading",
+                "content": []
+            },
+            {
+                "name": "11 § - Kunta",
+                "id": "chp_2__sec_11__heading",
+                "content": []
+            },
+            {
+                "name": "12 § - Suomen luontopaneeli",
+                "id": "chp_2__sec_12__heading",
+                "content": []
+            }
+        ]
+    }
+]
 ```
