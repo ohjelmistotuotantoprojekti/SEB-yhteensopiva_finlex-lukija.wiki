@@ -7,7 +7,7 @@ Aja backend-kansiossa `npm run db:reset`
 |-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
 | uuid              | UUID    |            | PRIMARY KEY                                |            | unique identifier
 | title             | TEXT    |            | NOT NULL                                   |            | dokumentin otsikko
-| number            | INTEGER |            | NOT NULL                                   |            | dokumentin numero
+| number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
 | year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
 | content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
