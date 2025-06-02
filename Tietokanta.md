@@ -10,9 +10,10 @@ Aja backend-kansiossa `npm run db:reset`
 | number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
 | year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
+| is_empty          | BOOLEAN |            | NOT NULL                                   |            | onko dokumentti tyhjä
 | content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
 #### Rajoitteet
-CONSTRAINT unique_document UNIQUE (number, year, language)
+CONSTRAINT unique_act UNIQUE (number, year, language)
 
 ### Images
 | nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
@@ -21,3 +22,16 @@ CONSTRAINT unique_document UNIQUE (number, year, language)
 | name              | TEXT    |            | NOT NULL UNIQUE                            |            | kuvan nimi
 | mime_type         | TEXT    |            | NOT NULL                                   |            | mediatyyppi
 | content           | BYTEA   |            | NOT NULL                                   |            | kuvan sisältö
+
+### Judgments
+| nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
+|-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
+| uuid              | UUID    |            | PRIMARY KEY                                |            | unique identifier
+| level             | TEXT    |            | NOT NULL                                   |            | dokumentin otsikko
+| number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
+| year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
+| language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
+| is_empty          | BOOLEAN |            | NOT NULL                                   |            | onko dokumentti tyhjä
+| content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
+#### Rajoitteet
+CONSTRAINT unique_judgment UNIQUE (number, year, language)
