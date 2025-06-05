@@ -139,3 +139,30 @@ Backend tarjoaa REST-API rajapinnan.
     }
 ]
 ```
+
+## Listaa kaikki oikeuskäytäntöpäätökset tietyltä vuodelta  
+- Metodi: GET  
+- Polku: /api/judgment/year/:year/:language/:level  
+- Parametrit:  
+  - year: vuosiluku  
+  - language: kieli ('fin' tai 'swe')  
+  - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
+- Vastaus:  
+
+## Hae oikeuskäytäntöpäätös vuodella, numerolla ja tasolla  
+- Metodi: GET  
+- Polku: /api/judgment/id/:year/:number/:language/:level  
+- Parametrit:  
+  - year: vuosiluku  
+  - number: päätöksen numero
+  - language: kieli ('fin' tai 'swe')  
+  - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
+- Vastaus:  
+
+## Hae oikeuskäytäntöpäätösten sisällöstä 
+- Metodi: GET  
+- Polku: /api/judgment/keyword/:keyword/:language
+- Parametrit:  
+  - keyword: hakusana
+  - language: kieli ('fin' tai 'swe')  
+- Vastaus:  
