@@ -166,7 +166,7 @@ Backend tarjoaa REST-API rajapinnan.
   - number: päätöksen numero
   - language: kieli ('fin' tai 'swe')  
   - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
-- Vastaus:  HTML-dokumentti
+- Vastaus:  [HTML-dokumentti](view-source:https://finlex.fi/en/case-law/supreme-administrative-court/precedents/2005/13)
 
 ## Hae oikeuskäytäntöpäätösten sisällöstä 
 - Metodi: GET  
