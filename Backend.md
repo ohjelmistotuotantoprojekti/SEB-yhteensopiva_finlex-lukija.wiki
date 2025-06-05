@@ -148,6 +148,15 @@ Backend tarjoaa REST-API rajapinnan.
   - language: kieli ('fin' tai 'swe')  
   - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
 - Vastaus:  
+```json
+[
+    {
+      "docYear": 2005,
+      "docNumber": '13',
+      "docLevel": 'kho',
+    }
+]
+```
 
 ## Hae oikeuskäytäntöpäätös vuodella, numerolla ja tasolla  
 - Metodi: GET  
@@ -157,7 +166,7 @@ Backend tarjoaa REST-API rajapinnan.
   - number: päätöksen numero
   - language: kieli ('fin' tai 'swe')  
   - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
-- Vastaus:  
+- Vastaus:  HTML-dokumentti
 
 ## Hae oikeuskäytäntöpäätösten sisällöstä 
 - Metodi: GET  
@@ -166,3 +175,12 @@ Backend tarjoaa REST-API rajapinnan.
   - keyword: hakusana
   - language: kieli ('fin' tai 'swe')  
 - Vastaus:  
+```json
+[
+    {
+      "docYear": 2005,
+      "docNumber": '13',
+      "docLevel": 'kho',
+    }
+]
+```
