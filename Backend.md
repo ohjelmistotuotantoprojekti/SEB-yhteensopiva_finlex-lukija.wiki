@@ -1,5 +1,5 @@
 # Periaate
-Backend tarjoaa REST-API rajapinnan.
+Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaan graafisen käyttöliittymän kautta erikseen. Tämän vuoksi lainsäädäntö endpointit palauttavat lähtökohtaisesti XML-muotoa, kun taas oikeuskäytäntötiedostoja käsitellään HTML-muotoisina.  
 
 # Endpointit
 ## Listaa lait tietyltä vuodelta
