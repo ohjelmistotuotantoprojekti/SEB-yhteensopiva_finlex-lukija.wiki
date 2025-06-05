@@ -152,8 +152,8 @@ Backend tarjoaa REST-API rajapinnan.
 [
     {
       "docYear": 2005,
-      "docNumber": '13',
-      "docLevel": 'kho'
+      "docNumber": 13,
+      "docLevel": "kho"
     }
 ]
 ```
@@ -179,8 +179,8 @@ Backend tarjoaa REST-API rajapinnan.
 [
     {
       "docYear": 2005,
-      "docNumber": '13',
-      "docLevel": 'kho'
+      "docNumber": 13,
+      "docLevel": "kho"
     }
 ]
 ```
