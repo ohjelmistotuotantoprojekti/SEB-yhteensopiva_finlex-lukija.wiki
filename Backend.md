@@ -2,33 +2,11 @@
 Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaan graafisen käyttöliittymän kautta erikseen. Tämän vuoksi lainsäädäntö endpointit palauttavat lähtökohtaisesti XML-muotoa, kun taas oikeuskäytäntötiedostoja käsitellään HTML-muotoisina.  
 
 # Endpointit
-## Listaa lait tietyltä vuodelta
+## Hae lakeja
 - Metodi: GET
-- Polku: /api/statute/year/:year/:language
+- Polku: /api/statute/search?q=<query>&language=<language>
 - Parametrit:
-  - year: vuosiluku
-  - language: kieli ('fin' tai 'swe')
-- Vastaus:
-```json
-[
-    {
-        "docYear": 2024,
-        "docNumber": 244,
-        "docTitle": "Laki jolla on nimi"
-    },
-    {
-        "docYear": 2024,
-        "docNumber": 245,
-        "docTitle": "Laki jolla on toinen nimi"
-    }
-]
-```
-
-## Listaa lait tietyn hakusanan perusteella
-- Metodi: GET
-- Polku: /api/statute/keyword/:keyword/:language
-- Parametrit:
-  - keyword: hakusana
+  - query: hakutermi
   - language: kieli ('fin' tai 'swe')
 - Vastaus:
 ```json
@@ -140,13 +118,14 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
 ]
 ```
 
-## Listaa kaikki oikeuskäytäntöpäätökset tietyltä vuodelta  
+## Hae oikeuskäytännöistä  
 - Metodi: GET  
-- Polku: /api/judgment/year/:year/:language/:level  
+- Polku: /api/judgment/search?q=<query>&language=<language>&level=<level>  
 - Parametrit:  
-  - year: vuosiluku  
+  - query: hakutermi
   - language: kieli ('fin' tai 'swe')  
-  - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
+  - level: tuomioistuin ('kho', 'kko', 'any')  
+    - valinnainen: parametrin puuttuessa oletetaan 'any'
 - Vastaus:  
 ```json
 [
@@ -158,7 +137,7 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
 ]
 ```
 
-## Hae oikeuskäytäntöpäätös vuodella, numerolla ja tasolla  
+## Hae tietty oikeuskäytäntöpäätös vuodella, numerolla ja tasolla  
 - Metodi: GET  
 - Polku: /api/judgment/id/:year/:number/:language/:level  
 - Parametrit:  
