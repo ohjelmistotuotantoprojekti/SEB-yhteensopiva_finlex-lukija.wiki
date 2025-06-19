@@ -7,20 +7,16 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
 - Polku: /api/check-db-status
 - Vastaus 200:
 ```json
-[
-    {
-        "status": "ready"
-    }
-]
+{
+    "status": "ready"
+}
 ```
 - Vastaus 503:
 ```json
-[
-    {
-        "status": "notready",
-        "error": <virheviesti: string>
-    }
-]
+{
+    "status": "notready",
+    "error": <virheviesti: string>
+}
 ```
 
 ## Tilan asetus
@@ -31,28 +27,22 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
   - password: salasana, joka on ympäristömuuttujassa DATABASE_PASSWORD
 - Vastaus 200:
 ```json
-[
-    {
-        "message": "Database status updated to <status: string>"
-    }
-]
+{
+    "message": "Database status updated to <status: string>"
+}
 ```
 - Vastaus 403:
 ```json
-[
-    {
-        "error": "Forbidden: Invalid password"
-    }
-]
+{
+    "error": "Forbidden: Invalid password"
+}
 ```
 
 - Vastaus 400:
 ```json
-[
-    {
-        "error": "Bad Request: Invalid status"
-    }
-]
+{
+    "error": "Bad Request: Invalid status"
+}
 ```
 
 ## Hae lakeja
