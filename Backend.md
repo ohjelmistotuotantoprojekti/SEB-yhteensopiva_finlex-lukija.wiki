@@ -2,6 +2,59 @@
 Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaan graafisen käyttöliittymän kautta erikseen. Tämän vuoksi lainsäädäntö endpointit palauttavat lähtökohtaisesti XML-muotoa, kun taas oikeuskäytäntötiedostoja käsitellään HTML-muotoisina.  
 
 # Endpointit
+## Tilan tarkistus
+- Metodi: GET
+- Polku: /api/check-db-status
+- Vastaus 200:
+```json
+[
+    {
+        "status": "ready"
+    }
+]
+```
+- Vastaus 503:
+```json
+[
+    {
+        "status": "notready",
+        "error": <virheviesti: string>
+    }
+]
+```
+
+## Tilan asetus
+- Metodi: GET
+- Polku: /api/update-db-status
+- Parametrit:
+  - status: tila ('ready' tai 'notready')
+  - password: salasana, joka on ympäristömuuttujassa DATABASE_PASSWORD
+- Vastaus 200:
+```json
+[
+    {
+        "message": "Database status updated to <status: string>"
+    }
+]
+```
+- Vastaus 403:
+```json
+[
+    {
+        "error": "Forbidden: Invalid password"
+    }
+]
+```
+
+- Vastaus 400:
+```json
+[
+    {
+        "error": "Bad Request: Invalid status"
+    }
+]
+```
+
 ## Hae lakeja
 - Metodi: GET
 - Polku: /api/statute/search?q=<query>&language=<language>
@@ -23,6 +76,9 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
     }
 ]
 ```
+
+## Tilan asetus
+
 
 ## Näytä tietty laki
 - Metodi: GET
