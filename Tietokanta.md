@@ -1,6 +1,3 @@
-## Alustaminen
-Aja backend-kansiossa `npm run db:reset`
-
 ## Taulut
 ### Laws
 | nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
@@ -35,3 +32,14 @@ CONSTRAINT unique_act UNIQUE (number, year, language)
 | content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
 #### Rajoitteet
 CONSTRAINT unique_judgment UNIQUE (number, year, language)
+
+### Common_names
+| nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
+|-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
+| uuid              | UUID    |            | PRIMARY KEY                                |            | unique identifier
+| common_name       | TEXT    |            | NOT NULL                                   |            | dokumentin arkinimi
+| number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
+| year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
+| language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
+#### Rajoitteet
+CONSTRAINT unique_name UNIQUE (number, year, language, common_name)
