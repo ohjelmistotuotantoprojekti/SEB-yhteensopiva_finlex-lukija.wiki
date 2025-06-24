@@ -43,3 +43,11 @@ CONSTRAINT unique_judgment UNIQUE (number, year, language)
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
 #### Rajoitteet
 CONSTRAINT unique_name UNIQUE (number, year, language, common_name)
+
+### Keywords
+| nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
+|-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
+| id                | TEXT    |            | NOT NULL                                   |            | sanan id finlexistä
+| keyword           | TEXT    |            | NOT NULL                                   |            | asiasana
+| law_uuid          | UUID    |            |                                            |            | sanaan liittyvän lain uuid
+| language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | asiasanan kieli
