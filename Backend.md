@@ -44,7 +44,7 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
 - Vastaus 400:
 ```json
 { 
-    "error": error viesti 
+    "error": error viesti
 }
 ```
 - Vastaus 404:
