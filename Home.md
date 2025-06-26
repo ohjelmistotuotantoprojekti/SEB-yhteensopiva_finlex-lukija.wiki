@@ -1,18 +1,14 @@
-## Kielet
-- koodi englanniksi
-- kommentit koodissa suomeksi
-- commitit ja kaikki muu dokumentaatio suomeksi
+# Sovelluksen tarkoitus
+Sovellus tarjoaa yksinkertaisen hakukäyttöliittymän rajattuun valikoimaan Suomen lainsäädäntöä ja oikeuskäytäntöä.
+Lähteenä käytetään Finlexiä.
 
-## Definition of Done
-- ominaisuus on suunniteltu
-- ominaisuus on toimiva
-- yksikkötestit menee läpi
-- ei linttausvirheitä
-- koodikatselmointi tehty
-- status kirjattu
+Safe Exam Browserilla valikoimaa voidaan entisestään rajata URL-osoitteen perusteella, siten, että pääsy sallitaan vain lainsäädäntöön tai oikeuskäytäntöön.
 
-## Koodauskäytännöt
-- yksi toiminnallisuus per branch
-- mergetään kun feature on valmis
-- muistetaan pullata usein
-    
+# Sovelluksen rakenne
+Sovellus koostuu neljästä pääkomponentista:
+* Backend, joka tarjoaa frontendille REST-API rajapinnan dokumenttien hakemiseen
+* Postgres-tietokanta, joka säilöö dokumentit oheistietoineen
+* Typesense-palvelu, joka pitää indeksoidun tiedon välimuistissa ja tarjoaa ripeän haun
+* Frontend, joka tarjoaa käyttäjälle graafisen käyttöliittymän web-sivustona
+
+Lisäksi backendin yhteydessä käynnistetään taustalle tietokannan päivitys-prosessi, joka suorittaa tietokannan täyttämisen ja noutaa Finlexistä säännöllisin väliajoin muuttuneet tai uudet dokumentit.
