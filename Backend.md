@@ -1,5 +1,16 @@
-# Periaate
-Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaan graafisen käyttöliittymän kautta erikseen. Tämän vuoksi lainsäädäntö endpointit palauttavat lähtökohtaisesti XML-muotoa, kun taas oikeuskäytäntötiedostoja käsitellään HTML-muotoisina.  
+# Toimintaperiaate
+Backend tarjoaa frontendille REST-API rajapinnan lainsäädännön ja oikeuskäytännön hakemiselle.
+
+Lähteenä backend käyttää Finlexiä, josta tiedot noudetaan tietokantaan ja indeksoidaan hakua varten Typesense-palveluun.
+
+## Finlex lähteenä
+Lainsäädännöstä sovellus tarjoaa vain osan Finlexin valikoimasta, eli ajantasaiset lait ja asetukset.
+Oikeuskäytännöstä tarjotaan korkeimman oikeuden ja korkeimman hallinto-oikeuden ennakkopäätökset.
+
+Finlex tarjoaa lainsäädännön avoimen rajapinnan kautta, mutta oikeuskäytäntöä sieltä ei saa.
+Oikeuskäytäntö on jouduttu raapimaan kasaan Finlexin graafisen käyttöliittymän kautta, mistä johtuen backend tarjoilee dokumentteja kahdessa eri muodossa: lainsäädäntö XML-muodossa ja oikeuskäytäntö HTML-muodossa.
+
+Sovellus ja kaikki sisältö ovat saatavilla suomeksi ja ruotsiksi, pitkälti sellaisena kuin se Finlexissäkin on.
 
 # Endpointit
 
