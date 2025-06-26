@@ -209,3 +209,56 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
     }
 ]
 ```
+
+## Hae avainsanat
+- Metodi: GET
+- Polku: /api/statute/keyword/:language
+- Parametrit:
+   - language: haettavien asiasanojen kieli ('fin' tai 'swe')
+- Vastaus:
+```json
+[
+    {
+        "id": 1234,
+        "keyword": "asiasana1"
+    },
+    {
+        "id": 5678,
+        "keyword": "asiasana2"
+    }
+]
+```
+- Vastaus 404:
+```json
+{
+    "error": "Not found"
+}
+```
+
+## Hae avainsanaan liittyvät lait
+- Metodi: GET
+- Polku: /api/statute/keyword/:language/:keyword_id
+- Parametrit:
+   - language: kieli ('fin' tai 'swe')
+   - ketword_id: asiasanan id
+- Vastaus:
+```json
+[
+    {
+        "number": 27,
+        "year": 2005,
+        "title": "lain 27/2005 otsikko"
+    },
+    {
+        "number": 13,
+        "year": 2003,
+        "title": "lain 13/2003 otsikko"
+    }
+]
+```
+- Vastaus 404:
+```json
+{
+    "error": "Not found"
+}
+```
