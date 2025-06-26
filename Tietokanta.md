@@ -41,7 +41,7 @@ CONSTRAINT unique_judgment UNIQUE (level, number, year, language)
 | common_name       | TEXT    |            | NOT NULL                                   |            | dokumentin arkinimi
 | statute_uuid      | UUID    |            | references statutes(uuid) ON DELETE CASCADE|            | sanaan liittyvän lain uuid
 #### Rajoitteet
-CONSTRAINT unique_name UNIQUE (number, year, language, common_name)
+CONSTRAINT unique_name UNIQUE (statute_uuid, common_name)
 
 ### Keywords_statute
 | nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
@@ -58,7 +58,14 @@ CONSTRAINT unique_keyword_statute UNIQUE (statute_uuid, keyword, language)
 |-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
 | id                | TEXT    |            | NOT NULL                                   |            | sanan id finlexistä
 | keyword           | TEXT    |            | NOT NULL                                   |            | asiasana
-| judgment_uuid     | UUID    |            | references judgments(uuid) ON DELETE CASCADE|            | sanaan liittyvän lain uuid
+| judgment_uuid     | UUID    |            | references judgments(uuid) ON DELETE CASCADE|           | sanaan liittyvän lain uuid
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | asiasanan kieli
 #### Rajoitteet
 CONSTRAINT unique_keyword_judgment UNIQUE (judgment_uuid, keyword, language)
+
+### Map_image_statute
+| nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
+|-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
+| statute_uuid      | UUID    |            | references statutes(uuid) ON DELETE CASCADE|            | sanaan liittyvän lain uuid
+| image_uuid        | UUID    |            | references images(uuid) ON DELETE RESTRICT |            | sanaan liittyvän lain uuid
+|                   |         |            | PRIMARY KEY (statute_uuid, image_uuid)     |            | 
