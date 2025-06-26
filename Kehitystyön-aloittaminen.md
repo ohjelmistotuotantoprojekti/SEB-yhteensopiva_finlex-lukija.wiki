@@ -61,7 +61,7 @@ npm --prefix ./backend run e2e
 
 Voit ajaa E2E testit myös siten, kuin CI-pipeline ne ajaa, käyttäen Docker Composea.
 ```bash
-docker compose -f run_e2e.yaml up --exit-code-from playwright
+docker compose -f run_e2e.yaml up --build --exit-code-from playwright
 ```
 
 
