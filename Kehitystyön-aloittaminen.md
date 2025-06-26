@@ -30,8 +30,8 @@ Ympäristömuuttujat luetaan kehitystilassa `backend/.env` tiedostosta.
 # Käynnistäminen
 ## Kehitystilassa
 ```bash
-npm --prefix ./backend run dev > backend_dev.log 2>&1 &
-npm --prefix ./frontend run dev > frontend_dev.log 2>&1 &
+npm --prefix ./backend run dev
+npm --prefix ./frontend run dev
 
 # Frontend: http://localhost:5173
 # Backend: http://localhost:3001
@@ -39,7 +39,7 @@ npm --prefix ./frontend run dev > frontend_dev.log 2>&1 &
 ## Tuotantotilassa
 ```bash
 npm --prefix ./frontend run build
-npm --prefix ./backend start > backend_prod.log 2>&1 &
+npm --prefix ./backend start
 
 # Frontend ja backend: http://localhost:3001
 ```
