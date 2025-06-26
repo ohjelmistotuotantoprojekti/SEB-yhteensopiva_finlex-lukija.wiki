@@ -1,5 +1,5 @@
 ## Taulut
-### Laws
+### Statutes
 | nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
 |-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
 | uuid              | UUID    |            | PRIMARY KEY                                |            | unique identifier
@@ -7,8 +7,9 @@
 | number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
 | year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
-| is_empty          | BOOLEAN |            | NOT NULL                                   |            | onko dokumentti tyhjä
+| version           | TEXT    |            |                                            |            | dokumentin versionumero
 | content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
+| is_empty          | BOOLEAN |            | NOT NULL                                   |            | onko dokumentti tyhjä
 #### Rajoitteet
 CONSTRAINT unique_act UNIQUE (number, year, language)
 
@@ -28,26 +29,36 @@ CONSTRAINT unique_act UNIQUE (number, year, language)
 | number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
 | year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
-| is_empty          | BOOLEAN |            | NOT NULL                                   |            | onko dokumentti tyhjä
 | content           | XML     |            | NOT NULL                                   |            | dokumentin sisältö
+| is_empty          | BOOLEAN |            | NOT NULL                                   |            | onko dokumentti tyhjä
 #### Rajoitteet
-CONSTRAINT unique_judgment UNIQUE (number, year, language)
+CONSTRAINT unique_judgment UNIQUE (level, number, year, language)
 
 ### Common_names
 | nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
 |-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
 | uuid              | UUID    |            | PRIMARY KEY                                |            | unique identifier
 | common_name       | TEXT    |            | NOT NULL                                   |            | dokumentin arkinimi
-| number            | TEXT    |            | NOT NULL                                   |            | dokumentin numero
-| year              | INTEGER |            | NOT NULL                                   |            | dokumentin julkaisuvuosi
-| language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | dokumentin kieli
+| statute_uuid      | UUID    |            | references statutes(uuid) ON DELETE CASCADE|            | sanaan liittyvän lain uuid
 #### Rajoitteet
 CONSTRAINT unique_name UNIQUE (number, year, language, common_name)
 
-### Keywords
+### Keywords_statute
 | nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
 |-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
 | id                | TEXT    |            | NOT NULL                                   |            | sanan id finlexistä
 | keyword           | TEXT    |            | NOT NULL                                   |            | asiasana
-| law_uuid          | UUID    |            |                                            |            | sanaan liittyvän lain uuid
+| statute_uuid      | UUID    |            | references statutes(uuid) ON DELETE CASCADE|            | sanaan liittyvän lain uuid
 | language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | asiasanan kieli
+#### Rajoitteet
+CONSTRAINT unique_keyword_statute UNIQUE (statute_uuid, keyword, language)
+
+### Keywords_judgment
+| nimi              | tyyppi  | oletusarvo | rajoitteet                                 | viitteet   | kuvaus                              |
+|-------------------|---------|------------|--------------------------------------------|------------|-------------------------------------|
+| id                | TEXT    |            | NOT NULL                                   |            | sanan id finlexistä
+| keyword           | TEXT    |            | NOT NULL                                   |            | asiasana
+| judgment_uuid     | UUID    |            | references judgments(uuid) ON DELETE CASCADE|            | sanaan liittyvän lain uuid
+| language          | TEXT    |            | NOT NULL CHECK (language IN ('fin', 'swe'))|            | asiasanan kieli
+#### Rajoitteet
+CONSTRAINT unique_keyword_judgment UNIQUE (judgment_uuid, keyword, language)
