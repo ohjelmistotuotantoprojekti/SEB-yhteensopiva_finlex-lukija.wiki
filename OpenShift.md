@@ -1,6 +1,6 @@
 ## OpenShift-manifestien ympäristömuuttujat
 Sekä staging- että production-ympäristöjen manifesteista löytyy ConfigMap-manifesti finlex-lukija-config tiedostonimellä. Tämä määrittelee seuraavat ympäristömuuttujat sekä itse sovelluksen, että Typesense hakukoneen podille.  
-SECRET_PG_URI / PG_URI = TIKEn possu-tietokannan URI, tuotantotietokanta tuotantopuolella, testitietokanta stagingissa.  
+```SECRET_PG_URI / PG_URI``` = TIKEn possu-tietokannan URI, tuotantotietokanta tuotantopuolella, testitietokanta stagingissa.  
 SECRET_TYPESENSE_API_KEY = Sovelluksen ja Typesense-podin välisen kommunikaation varmistava API-avain. Molemmat podit lukevat avaimen tästä tiedostosta, joten arvo voi olla mitä vain.  
 
 ## Build and push (to DockerHub)-Workflow
