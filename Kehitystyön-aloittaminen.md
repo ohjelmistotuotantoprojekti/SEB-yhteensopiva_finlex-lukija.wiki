@@ -15,6 +15,18 @@
     npm --prefix ./frontend install
     ```
 
+# Ympäristömuuttujat
+Ympäristömuuttujat luetaan kehitystilassa `backend/.env` tiedostosta.
+| Nimi       | Selitys  | Esimerkki | Oletusarvo |
+|:-----------|:---:|:-----:|:-----:|
+| PG_URI | Postgres-tietokannan osoite | postgres://postgres:postgres@localhost:5555/devdb | |
+| TYPESENSE_HOST | Typesense-palvelun DNS-nimi | typesense.localdomain.invalid | localhost |
+| TYPESENSE_PORT  |  Typesense-palvelun portti |  8108 | 8108 |
+| TYPESENSE_API_KEY | Typesense-palvelun API-avain | ksjfbckeirbfinreling | |
+| START_YEAR | Vuosi, josta eteenpäin haetaan tietoa Finlexistä | 2020 | 1700 |
+| NODE_ENV | Suoritustilan määrittävä arvo (test, development, production) | production | |
+| BASE URL | E2E testien pohjana käytettävä osoite | http://app.localdomain.invalid | http://localhost:3001 |
+
 # Käynnistäminen
 ## Kehitystilassa
 ```bash
