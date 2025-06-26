@@ -2,6 +2,7 @@
 Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaan graafisen käyttöliittymän kautta erikseen. Tämän vuoksi lainsäädäntö endpointit palauttavat lähtökohtaisesti XML-muotoa, kun taas oikeuskäytäntötiedostoja käsitellään HTML-muotoisina.  
 
 # Endpointit
+
 ## Tilan tarkistus
 - Metodi: GET
 - Polku: /api/check-db-status
@@ -14,34 +15,8 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
 - Vastaus 503:
 ```json
 {
-    "status": "notready",
-    "error": <virheviesti: string>
-}
-```
-
-## Tilan asetus
-- Metodi: GET
-- Polku: /api/update-db-status
-- Parametrit:
-  - status: tila ('ready' tai 'notready')
-  - password: salasana, joka on ympäristömuuttujassa DATABASE_PASSWORD
-- Vastaus 200:
-```json
-{
-    "message": "Database status updated to <status: string>"
-}
-```
-- Vastaus 403:
-```json
-{
-    "error": "Forbidden: Invalid password"
-}
-```
-
-- Vastaus 400:
-```json
-{
-    "error": "Bad Request: Invalid status"
+    "error": "Service Unavailable: Database is not ready",
+    "status": "notready"
 }
 ```
 
@@ -66,9 +41,24 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
     }
 ]
 ```
-
-## Tilan asetus
-
+- Vastaus 400:
+```json
+{ 
+    "error": error viesti 
+}
+```
+- Vastaus 404:
+```json
+{ 
+    "error": "Not found" 
+}
+```
+- Vastaus 500:
+```json
+{ 
+    "error": "Internal server error" 
+}
+```
 
 ## Näytä tietty laki
 - Metodi: GET
@@ -78,12 +68,19 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
   - number: dokumentin numero
   - language: kieli ('fin' tai 'swe')
 - Vastaus: [XML-dokumentti](https://data.finlex.fi/assets/tieliikennelaki.xml)
+- Vastaus 404:
+```json
+{ 
+    "error": "Not found" 
+}
+```
+
 
 ## Näytä tietyn lain rakenne
 - Metodi: GET
 - Polku: /api/statute/structure/id/:year/:number/:language
 - Parametrit:
-  - year: vuosiluku
+  - year: lain vuosiluku
   - number: dokumentin numero
   - language: kieli ('fin' tai 'swe')
 - Vastaus:
@@ -163,6 +160,18 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
     }
 ]
 ```
+- Vastaus 500:
+```json
+{ 
+    "error": "Internal server error"
+}
+```
+- Vastaus 404:
+```json
+{ 
+    "error": "Not found" 
+}
+```
 
 ## Hae oikeuskäytännöistä  
 - Metodi: GET  
@@ -182,6 +191,12 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
     }
 ]
 ```
+- Vastaus 404:
+```json
+{ 
+    "error": "Not found" 
+}
+```
 
 ## Hae tietty oikeuskäytäntöpäätös vuodella, numerolla ja tasolla  
 - Metodi: GET  
@@ -192,6 +207,12 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
   - language: kieli ('fin' tai 'swe')  
   - level: tuomioistuin ('kho' eli korkein hallinto-oikeus tai 'kko' eli korkein oikeus)  
 - Vastaus: [HTML-dokumentti](view-source:https://finlex.fi/en/case-law/supreme-administrative-court/precedents/2005/13)
+- Vastaus 404:
+```json
+{ 
+    "error": "Not found" 
+}
+```
 
 ## Hae oikeuskäytäntöpäätösten sisällöstä 
 - Metodi: GET  
@@ -209,8 +230,14 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
     }
 ]
 ```
+- Vastaus 404:
+```json
+{ 
+    "error": "Not found" 
+}
+```
 
-## Hae avainsanat
+## Hae asiasanat
 - Metodi: GET
 - Polku: /api/statute/keyword/:language
 - Parametrit:
@@ -235,7 +262,7 @@ Backend tarjoaa REST-API rajapinnan lakien hakemiselle. Oikeuskäytäntö haetaa
 }
 ```
 
-## Hae avainsanaan liittyvät lait
+## Hae asiasanaan liittyvät lait
 - Metodi: GET
 - Polku: /api/statute/keyword/:language/:keyword_id
 - Parametrit:
