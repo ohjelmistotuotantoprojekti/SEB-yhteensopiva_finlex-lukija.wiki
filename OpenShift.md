@@ -3,7 +3,7 @@ Sekä staging- että production-ympäristöjen manifesteista löytyy ConfigMap-m
 ```SECRET_PG_URI / PG_URI``` = TIKEn possu-tietokannan URI, tuotantotietokanta tuotantopuolella, testitietokanta stagingissa.  
 ```SECRET_TYPESENSE_API_KEY``` = Sovelluksen ja Typesense-podin välisen kommunikaation varmistava API-avain. Molemmat podit lukevat avaimen tästä tiedostosta, joten arvo voi olla mitä vain.  
 
-## Build and push (to DockerHub)-Workflow
+## Build and push (to DockerHub) - Workflow
 Repositorion staging ja main brancheihin on setupattu aina uuden mergen yhteydessä ajettava build and push-action, joka rakentaa uusimmasta versiosta Docker imagen ja lataa sen yhden ryhmäläisen DockerHubiin, josta OpenShiftin podit saavat sen pullattua. DockerHubin kirjautumiskredentiaalit ovat tallennettu repon Secrets and variables > Actions kohtaan.  
 ```DOCKERHUBTOKEN``` = DockerHubin salasana  
 ```DOCKERHUB_USERNAME``` = DockerHubin käyttäjänimi  
