@@ -39,15 +39,31 @@ npm --prefix ./frontend run dev
 ## Tuotantotilassa
 ```bash
 npm --prefix ./frontend run build
+npm --prefix ./backend run build
 npm --prefix ./backend start
 
 # Frontend ja backend: http://localhost:3001
 ```
-# Yksikkötestit
+
+# Testaus
+Paikallisten testien ajamista varten tarvitset koneellesi pyörimään Postgres-tietokannan ja Typesense-palvelun. Tarvittavat Dockerfilet löydät kansiosta `e2e`.
+
+## Yksikkötestit
 ```bash
 npm --prefix ./backend test
 npm --prefix ./frontend test
 ```
+
+## End-to-End testit
+```bash
+npm --prefix ./backend run e2e
+```
+
+Voit ajaa E2E testit myös siten, kuin CI-pipeline ne ajaa, käyttäen Docker Composea.
+```bash
+docker compose -f run_e2e.yaml up --exit-code-from playwright
+```
+
 
 # Linttaus
 ## Näytä virheet
