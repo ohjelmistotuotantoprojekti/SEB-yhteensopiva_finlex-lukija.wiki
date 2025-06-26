@@ -8,7 +8,7 @@ Repositorion staging ja main brancheihin on setupattu aina uuden mergen yhteydes
 ```DOCKERHUBTOKEN``` = DockerHubin salasana  
 ```DOCKERHUB_USERNAME``` = DockerHubin käyttäjänimi  
 
-## Ohjeita ja usein käytettyjä komentoja
+## Ohjeita, linkkejä ja usein käytettyjä komentoja
 Luukkaisen ohjeet: https://github.com/HY-TKTL/TKT20007-Ohjelmistotuotantoprojekti/tree/master/openshift  
 Login-komento testiklusterille: https://console-openshift-console.apps.ocp-test-0.k8s.it.helsinki.fi/  
 Login-komento tuotantoklusterille: https://console-openshift-console.apps.ocp-prod-0.k8s.it.helsinki.fi/  
